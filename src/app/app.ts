@@ -1,12 +1,14 @@
-import { Component, signal } from '@angular/core';
+// app.ts
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { EnTete } from './composants/en-tete/en-tete';
+import { PiedPage } from './composants/pied-page/pied-page';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [RouterOutlet, EnTete, PiedPage],
   templateUrl: './app.html',
+  styleUrl: './app.css',
 })
-export class App {
-  protected readonly title = signal('eventhub');
-}
+export class App {}
+

@@ -1,0 +1,9 @@
+<article [class.termine]="termine()">
+  <app-badge-categorie [categorie]="evenement().categorie" />
+  <h3><a [routerLink]="['/evenements', evenement().id]">{{ evenement().titre }}</a></h3>
+  <p>{{ evenement().club }} · {{ evenement().lieu }}</p>
+  <p>{{ evenement().date | date: 'EEE d MMM y, HH:mm' }}</p>
+  <p>{{ evenement().gratuit ? 'Gratuit' : 'Payant' }}</p>
+  @if (termine()) { <strong>Terminé</strong> }
+  <button (click)="favori.emit(evenement().id)">Ajouter aux favoris</button>
+</article>
