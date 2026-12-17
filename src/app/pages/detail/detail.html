@@ -1,0 +1,16 @@
+@if (evenement(); as e) {
+  <h1>{{ e.titre }}</h1>
+  <p>{{ e.description }}</p>
+  <p>{{ e.categorie }} · {{ e.club }} · {{ e.lieu }}</p>
+  <p>{{ e.date | date: 'EEE d MMM y, HH:mm' }} · {{ e.gratuit ? 'Gratuit' : 'Payant' }}</p>
+  <progress [value]="e.placesReservees" [max]="e.capacite"></progress>
+  <p>{{ e.placesReservees }} / {{ e.capacite }} : {{ e.capacite - e.placesReservees | etatPlaces }}</p>
+  @if (dejaInscrit()) {
+    <p>Vous êtes déjà inscrit</p>
+  } @else if (e.placesReservees < e.capacite && e.date > maintenant) {
+    <a [routerLink]="['/evenements', e.id, 'reserver']">Réserver</a>
+  }
+} @else {
+  <p>Événement introuvable</p>
+}
+<a routerLink="/evenements">Retour à la liste</a>

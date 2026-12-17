@@ -1,0 +1,8 @@
+<form [formGroup]="form" (ngSubmit)="envoyer()">
+  <input formControlName="email" placeholder="E-mail">
+  @if (form.controls.email.touched && form.controls.email.invalid) { <p>E-mail valide obligatoire</p> }
+  <input type="password" formControlName="motDePasse" placeholder="Mot de passe">
+  @if (form.controls.motDePasse.touched && form.controls.motDePasse.invalid) { <p>Mot de passe obligatoire</p> }
+  <button type="submit">Se connecter</button>
+  <p>{{ erreur() }}</p>
+</form>
