@@ -1,1 +1,25 @@
-<p>reservation works!</p>
+@if (confirme()) {
+  <p>Réservation confirmée</p>
+  <a routerLink="/mes-reservations">Mes réservations</a>
+} @else if (dejaInscrit()) {
+  <p>Vous êtes déjà inscrit</p>
+} @else if (evenement(); as e) {
+  @if (e.placesReservees < e.capacite && e.date > maintenant) {
+    <h1>{{ e.titre }}</h1>
+    <form [formGroup]="form" (ngSubmit)="envoyer()">
+      <label>Nom complet <input formControlName="nom"></label>
+      @if (form.controls.nom.touched && form.controls.nom.invalid) { <p>Prénom et nom obligatoires</p> }
+      <label>Téléphone <input formControlName="telephone"></label>
+      @if (form.controls.telephone.touched && form.controls.telephone.invalid) { <p>8 chiffres obligatoires</p> }
+      <label>Places <input type="number" formControlName="places"></label>
+      @if (form.controls.places.touched && form.controls.places.invalid) { <p>De 1 à 4, sans dépasser les places restantes</p> }
+      <label><input type="checkbox" formControlName="reglement"> J'accepte le règlement</label>
+      @if (form.controls.reglement.touched && form.controls.reglement.invalid) { <p>Acceptation obligatoire</p> }
+      <button type="submit">Réserver</button>
+    </form>
+  } @else {
+    <p>Réservation impossible</p>
+  }
+} @else {
+  <p>Événement introuvable</p>
+}
