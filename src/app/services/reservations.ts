@@ -9,7 +9,6 @@ export class Reservations {
   private readonly session = inject(Session);
   private readonly _liste = signal<Reservation[]>([]);
 
-  // seulement les réservations de l'utilisateur connecté
   readonly miennes = computed(() =>
     this._liste().filter(r => r.email === this.session.utilisateur()?.email));
 

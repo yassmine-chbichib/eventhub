@@ -1,1 +1,24 @@
-<p>nouvel-evenement works!</p>
+<form [formGroup]="form" (ngSubmit)="publier()">
+  <label>Titre <input formControlName="titre"></label>
+  @if (form.controls.titre.touched && form.controls.titre.invalid) { <p>5 à 60 caractères</p> }
+  <label>Description <textarea formControlName="description"></textarea></label>
+  @if (form.controls.description.touched && form.controls.description.invalid) { <p>20 caractères minimum</p> }
+  <label>Catégorie
+    <select formControlName="categorie">
+      <option value="atelier">Atelier</option>
+      <option value="conference">Conférence</option>
+      <option value="competition">Compétition</option>
+      <option value="sortie">Sortie</option>
+    </select>
+  </label>
+  <label>Club <input formControlName="club"></label>
+  @if (form.controls.club.touched && form.controls.club.invalid) { <p>Club obligatoire</p> }
+  <label>Lieu <input formControlName="lieu"></label>
+  @if (form.controls.lieu.touched && form.controls.lieu.invalid) { <p>Lieu obligatoire</p> }
+  <label>Date <input type="datetime-local" formControlName="date"></label>
+  @if (form.controls.date.touched && form.controls.date.invalid) { <p>Choisis une date future</p> }
+  <label>Capacité <input type="number" formControlName="capacite"></label>
+  @if (form.controls.capacite.touched && form.controls.capacite.invalid) { <p>Nombre entier, minimum 5</p> }
+  <label><input type="checkbox" formControlName="gratuit"> Gratuit</label>
+  <button type="submit" [disabled]="form.invalid">Publier</button>
+</form>

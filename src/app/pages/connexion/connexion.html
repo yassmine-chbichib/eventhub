@@ -1,8 +1,25 @@
-<form [formGroup]="form" (ngSubmit)="envoyer()">
-  <input formControlName="email" placeholder="E-mail">
-  @if (form.controls.email.touched && form.controls.email.invalid) { <p>E-mail valide obligatoire</p> }
-  <input type="password" formControlName="motDePasse" placeholder="Mot de passe">
-  @if (form.controls.motDePasse.touched && form.controls.motDePasse.invalid) { <p>Mot de passe obligatoire</p> }
-  <button type="submit">Se connecter</button>
-  <p>{{ erreur() }}</p>
-</form>
+<div class="carte">
+  <h1>Connexion</h1>
+  <p class="aide">Compte de démonstration : etudiant@iset.tn / etudiant123</p>
+
+  <form [formGroup]="form" (ngSubmit)="envoyer()">
+    <label>E-mail
+      <input formControlName="email" placeholder="exemple@iset.tn">
+    </label>
+    @if (form.controls.email.touched && form.controls.email.invalid) {
+      <p class="erreur">E-mail valide obligatoire</p>
+    }
+
+    <label>Mot de passe
+      <input type="password" formControlName="motDePasse" placeholder="••••••••">
+    </label>
+    @if (form.controls.motDePasse.touched && form.controls.motDePasse.invalid) {
+      <p class="erreur">Mot de passe obligatoire</p>
+    }
+
+    <button type="submit">Se connecter</button>
+    @if (erreur()) {
+      <p class="erreur alerte">{{ erreur() }}</p>
+    }
+  </form>
+</div>

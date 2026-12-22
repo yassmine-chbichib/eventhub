@@ -5,7 +5,7 @@ import { Evenement } from '../modeles/evenement';
 export class TriEvenementsPipe implements PipeTransform {
   transform(liste: readonly Evenement[], tri: string) {
     const places = (e: Evenement) => e.capacite - e.placesReservees;
-    return [...liste].sort((a, b) => {      // [...] = copie avant de trier
+    return [...liste].sort((a, b) => {     
       if (tri === 'places') return places(b) - places(a);
       const ecart = a.date.getTime() - b.date.getTime();
       return tri === 'date-desc' ? -ecart : ecart;
